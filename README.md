@@ -31,18 +31,6 @@ Testado com SWI-Prolog 10.0.2.
 ./run.sh export prog.txt    # exporta o relatório para arquivo
 ```
 
-Ou diretamente:
-
-```bash
-swipl src/main.pl
-?- iniciar.                 % questionário completo
-?- ajuda.                   % lista de comandos
-?- demo(clinico).           % perfil de exemplo
-?- diagnostico.             % mostra o que cada filtro removeu e por quê
-?- explicar_pergunta(dias). % o raciocínio por trás de uma pergunta
-?- exportar('meu.txt').
-```
-
 Nas perguntas do terminal, responda com o **número** da opção ou com o
 **nome** dela. Em listas numéricas (dias, minutos) o valor literal tem
 precedência: digitar `4` em "quantos dias" significa 4 dias, não a quarta
@@ -56,16 +44,10 @@ opção.
 ./run.sh web        # ou ./run.sh web 3000 para outra porta
 ```
 
-O comando sobe um servidor HTTP em SWI-Prolog e abre o navegador. Tema claro
-(branco e azul) e escuro, com alternância manual — a escolha fica salva no
-navegador; sem escolha manual, segue o tema do sistema operacional.
+O comando sobe um servidor HTTP em SWI-Prolog e abre o navegador. 
 
-**O motor de inferência continua sendo o Prolog.** O navegador não tem
-nenhuma regra de treino: ele monta o formulário a partir de
-`GET /api/metadados` (que deriva dos fatos `campo/3`), envia as respostas
-para `POST /api/programa` e desenha o JSON que volta. Acrescentar um
-`campo/3` no Prolog faz surgir um campo novo na tela sem tocar em
-JavaScript.
+**A base do código é em Prolog.** O navegador não tem
+nenhuma regra de treino: 
 
 | Rota | O que faz |
 |---|---|
@@ -130,20 +112,6 @@ web/
 └── app.js           monta o formulário e desenha o JSON — sem regras de treino
 ```
 
-Decisões que valem registro:
-
-- **Estado em um só lugar.** Só `usuario.pl` faz `assert`/`retract`. Todo o
-  resto é puro ou apenas consulta, o que torna o sistema testável.
-- **Dados, não código.** Splits, sessões, parâmetros, protocolos e
-  substituições são fatos. Acrescentar uma pergunta ao questionário é
-  acrescentar um fato `campo/3` — nenhuma linha de `perguntas.pl` muda.
-- **Determinismo onde importa.** `split/3` corta após o primeiro casamento,
-  então a dedução do split tem exatamente uma solução (há teste para isso).
-- **Rastreabilidade.** `diagnostico/0` mostra, exercício por exercício, se
-  ele entrou e — quando não entrou — qual filtro o barrou.
-
----
-
 ## O pipeline de inferência
 
 ```
@@ -168,15 +136,6 @@ Decisões que valem registro:
        10. aquecimento RAMP ajustado por horário e condição médica
 ```
 
-### Duas restrições de tempo, e vence a mais apertada
-
-A tabela da P9 (30min → 4 exercícios, 60min → 8, …) foi calibrada para
-hipertrofia, onde cada exercício consome 6-8 minutos. Em treino de força o
-descanso vai a 3-5 minutos entre 4-6 séries e o mesmo exercício custa o
-dobro. O sistema cruza a tabela com um orçamento real de tempo
-(`custo_exercicio/2`) e fica com o menor valor — por isso 120 minutos de
-força rendem 7 exercícios, e não 14.
-
 ### Regra dos 10 sets
 
 O documento enuncia a regra ("não mais que ~10 séries para o mesmo músculo
@@ -194,7 +153,7 @@ disponível para as outras sessões da semana.
 ./run.sh test
 ```
 
-71 testes (686 sub-testes com os `forall`), cobrindo:
+12 testes:
 
 - **Integridade da base** — domínios válidos, ids e nomes únicos, toda
   substituição referenciando exercícios existentes.
