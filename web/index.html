@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Especialista de Treinamento Físico</title>
+  <link rel="stylesheet" href="/estatico/estilo.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+</head>
+<body>
+
+<header class="cabecalho">
+  <div class="cabecalho__conteudo">
+    <div class="marca">
+      <span class="marca__icone" aria-hidden="true">🏋️</span>
+      <div>
+        <h1>Sistema Especialista de Treinamento Físico</h1>
+        <p class="marca__sub">Motor de inferência em Prolog &middot; 15 perguntas &rarr; programa completo</p>
+      </div>
+    </div>
+    <button id="alternarTema" class="botao botao--fantasma" type="button" aria-label="Alternar tema">
+      <span class="tema-icone" aria-hidden="true"></span>
+      <span class="tema-rotulo">Escuro</span>
+    </button>
+  </div>
+</header>
+
+<main class="pagina">
+
+  <!-- ================= FORMULÁRIO ================= -->
+  <section id="telaFormulario" class="tela">
+    <div class="intro">
+      <h2>Vamos montar o seu programa</h2>
+      <p>
+        Responda às 15 perguntas abaixo. Cada uma existe por um motivo —
+        passe o mouse sobre <span class="pista-exemplo">por quê?</span> para ver
+        o raciocínio que o sistema aplica sobre aquela resposta.
+      </p>
+      <div class="exemplos">
+        <span class="exemplos__rotulo">Ou carregue um perfil de exemplo:</span>
+        <div id="listaPerfis" class="exemplos__lista"></div>
+      </div>
+    </div>
+
+    <form id="formulario" novalidate>
+      <div id="camposFormulario" class="grade-campos" aria-live="polite"></div>
+
+      <div id="erroFormulario" class="alerta alerta--erro" hidden></div>
+
+      <div class="acoes">
+        <button type="submit" class="botao botao--primario" id="botaoGerar">
+          Gerar programa
+        </button>
+        <button type="button" class="botao botao--fantasma" id="botaoLimpar">
+          Limpar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= CARREGANDO ================= -->
+  <section id="telaCarregando" class="tela" hidden>
+    <div class="carregando">
+      <div class="carregando__anel" aria-hidden="true"></div>
+      <p>Executando a inferência…</p>
+    </div>
+  </section>
+
+  <!-- ================= RESULTADO ================= -->
+  <section id="telaResultado" class="tela" hidden>
+    <div class="barra-resultado">
+      <button type="button" class="botao botao--fantasma" id="botaoVoltar">
+        &larr; Refazer questionário
+      </button>
+      <div class="barra-resultado__acoes">
+        <button type="button" class="botao botao--fantasma" id="botaoImprimir">Imprimir / PDF</button>
+        <button type="button" class="botao botao--fantasma" id="botaoBaixar">Baixar JSON</button>
+      </div>
+    </div>
+    <div id="resultado"></div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p>
+    Ferramenta <strong>educacional</strong> para a disciplina de Lógica.
+    Não substitui médico, educador físico (CREF) ou nutricionista (CRN).
+  </p>
+</footer>
+
+<script src="/estatico/app.js"></script>
+</body>
+</html>
